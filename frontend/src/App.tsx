@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BackTop, Cursor } from 'animal-island-ui';
 import { CompareBar } from '@/components/CompareBar';
 import { Header } from '@/components/Header';
+import { Mascot } from '@/components/Mascot';
 import { SongList } from '@/components/SongList';
 import { MobileActions, Toolbar } from '@/components/Toolbar';
 import { AddSongDrawer } from '@/components/dialogs/AddSongDrawer';
@@ -46,7 +47,8 @@ export default function App() {
           <SongList songs={visible} />
         </main>
         <MobileActions canShuffle={visible.length > 0} />
-        <BackTop />
+        <BackTop className="backtop" />
+        <Mascot />
       </div>
 
       {/* 抽屉常驻，开关有滑入滑出动画；弹窗关闭即卸载，下次打开是新的状态 */}

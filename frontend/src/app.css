@@ -115,7 +115,8 @@ mark {
 .page {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 0 16px 120px;
+  /* 底部留出主按钮栏和右下角头像的高度，列表最后一行能完全滚出来 */
+  padding: 0 16px 200px;
 }
 
 .header {
@@ -364,7 +365,7 @@ mark {
 
 @media (min-width: 640px) {
   .page {
-    padding: 0 24px 64px;
+    padding: 0 24px 140px;
   }
 
   .header {
@@ -385,6 +386,44 @@ mark {
 @media (min-width: 900px) {
   .song-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 右下角的头像 ---------- */
+
+/* 层级低于抽屉和弹窗，打开时会被盖住 */
+.mascot {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 15;
+  width: 96px;
+  cursor: pointer;
+}
+
+.mascot bot-avatar {
+  display: block;
+  width: 100%;
+}
+
+/* 「回到顶部」原本也在这个角落，挪到头像正上方，两个按钮竖着排；
+   加一层 .page 是为了盖过组件库自己的定位 */
+.page .backtop {
+  right: 40px;
+  bottom: 132px;
+}
+
+/* 手机上底部有一排主按钮，头像挪到它上面，也缩小一些 */
+@media (max-width: 639px) {
+  .mascot {
+    right: 12px;
+    bottom: 96px;
+    width: 64px;
+  }
+
+  .page .backtop {
+    right: 12px;
+    bottom: 172px;
   }
 }
 
