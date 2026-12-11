@@ -11,6 +11,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@bot-avatar/react": "0.1.1",
     "animal-island-ui": "^3.0.0",
     "naive-icons": "^1.11.0",
     "react": "^18.3.1",
